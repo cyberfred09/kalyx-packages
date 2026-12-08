@@ -1,4 +1,15 @@
 {
     "kalyx_catalog": 1,
-    "packages": []
+    "packages": [
+        {
+            "name": "first-pkg",
+            "title": "First_pkg",
+            "version": "1.0.0",
+            "description": "Standard Map of Site",
+            "author": "Freddy Puerta Cabrita",
+            "url": "https://raw.githubusercontent.com/cyberfred09/kalyx-packages/main/packages/first-pkg/first-pkg-1.0.0.kxpkg",
+            "sha256": "ac00636e5e1850484795ae409d97d09f89abe61c2f342e3190ee730d0fe1e996",
+            "public_key": "3e9dcc7fc81706406da3fce77c82e5cfce0b9d30b956e2bbd4ccb13f2df3a7a4"
+        }
+    ]
 }
