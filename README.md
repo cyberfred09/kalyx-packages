@@ -29,6 +29,21 @@ Solo se admiten paquetes **firmados**.
 
 4. Sube el cambio (commit o pull request). La comprobación automática rechaza el cambio si una huella, una firma o una dirección no coinciden.
 
+### Desde el navegador (sin terminal)
+
+1. En GitHub, **Add file → Upload files** y sube el `.kxpkg` tal cual, a la carpeta `packages/` o a una rama nueva.
+2. Desde una copia del repositorio, mueve el archivo a su sitio y regístralo:
+
+   ```sh
+   git pull
+   mv packages/paquete-1.0.0.kxpkg /tmp/ && git rm -q --cached packages/paquete-1.0.0.kxpkg
+   php tools/catalogo.php add /tmp/paquete-1.0.0.kxpkg
+   php tools/catalogo.php check
+   git add -A index.json packages/ && git commit -m "feat: paquete paquete 1.0.0" && git push
+   ```
+
+Mientras el archivo esté suelto en `packages/`, la comprobación automática sale en rojo y ningún sitio lo ve: solo cuenta lo que está en `index.json`.
+
 Para publicar una versión nueva, expórtala con otra versión: una versión publicada no se sustituye.
 
 ## Formato

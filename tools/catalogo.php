@@ -188,8 +188,12 @@ try {
             $errors[] = "{$at}: nombre o versión distintos de los del paquete";
         }
     }
-    foreach (glob($root . '/packages/*/*') ?: [] as $file) {
-        $rel = substr($file, strlen($root) + 1);
+    $all = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/packages', FilesystemIterator::SKIP_DOTS));
+    foreach ($all as $file) {
+        $rel = str_replace('\\', '/', substr((string) $file, strlen($root) + 1));
+        if ($rel === 'packages/.gitkeep') {
+            continue;
+        }
         if (!isset($listedFiles[$rel])) {
             $errors[] = "{$rel}: no está en index.json (o el nombre del archivo no es <nombre>-<versión>.kxpkg)";
         }
